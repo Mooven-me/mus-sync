@@ -1,0 +1,10 @@
+# git ls-files --others --exclude-from=.git/info/exclude
+# Lines that start with '#' are comments.
+# For a project mostly in C, the following would be a good set of
+# exclude patterns (uncomment them if you want to use them):
+# *.[oa]
+# *~
+/.devcontainer/.xdg/cache/opencode/bin/rg
+/.devcontainer/.xdg/cache/opencode/models.json
+/.devcontainer/.xdg/data/opencode/snapshot/4d1ed1c48a017ef8415b1c9c4a774cdc5e317c13/0c35eebf403cf91fe77a64921d76aa1ca6411d20/objects/pack/pack-1fb5f1ec6de252b1db3c36c723d2f9e56924e605.pack
+/.devcontainer/.xdg/data/opencode/snapshot/4d1ed1c48a017ef8415b1c9c4a774cdc5e317c13/0c35eebf403cf91fe77a64921d76aa1ca6411d20/objects/pack/pack-250c960cb905d2ad21f7a302d75589a2e7cb317c.pack
