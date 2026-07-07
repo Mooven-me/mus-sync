@@ -8,6 +8,12 @@
     ],
     "service": "php",
     "workspaceFolder": "/app",
+    "remoteEnv": {
+        "XDG_CONFIG_HOME": "${containerWorkspaceFolder}/.devcontainer/.xdg/config",
+        "XDG_DATA_HOME": "${containerWorkspaceFolder}/.devcontainer/.xdg/data",
+        "XDG_CACHE_HOME": "${containerWorkspaceFolder}/.devcontainer/.xdg/cache",
+        "XDG_STATE_HOME": "${containerWorkspaceFolder}/.devcontainer/.xdg/state"
+    },
     "features": {
         "ghcr.io/devcontainers/features/node:1": {}
     },
