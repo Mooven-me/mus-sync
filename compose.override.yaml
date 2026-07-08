@@ -29,8 +29,34 @@ services:
 ###> symfony/mercure-bundle ###
 ###< symfony/mercure-bundle ###
 
+###> pgAdmin ###
+  pg_admin:
+    image: dpage/pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${POSTGRES_USER:-app}@${IMAGES_PREFIX:-mus-sync}.fr
+      PGADMIN_DEFAULT_PASSWORD: ${POSTGRES_PASSWORD:-!ChangeMe!}
+    ports:
+      - 8080:80
+    depends_on:
+      - database
+    volumes:
+    # change the content of this file if you changed the user or database name
+      - ./db/servers.json:/pgadmin4/servers.json
+###< pgAdmin ###
+
 ###> doctrine/doctrine-bundle ###
   database:
     ports:
       - "5432"
 ###< doctrine/doctrine-bundle ###
+
+###> symfony/mailer ###
+  mailer:
+    image: axllent/mailpit
+    ports:
+      - "1025"
+      - "8025"
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+###< symfony/mailer ###

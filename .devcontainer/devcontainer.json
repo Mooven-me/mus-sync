@@ -1,6 +1,7 @@
 {
     "name": "Symfony Docker",
     "updateRemoteUserUID": true,
+    "userEnvProbe": "none",
     "dockerComposeFile": [
         "../compose.yaml",
         "../compose.override.yaml",
@@ -18,7 +19,7 @@
         "ghcr.io/devcontainers/features/node:1": {}
     },
     "remoteUser": "nonroot",
-    "postCreateCommand": "bash -l -c 'npm install -g intelephense && curl -fsSL https://opencode.ai/install | bash'",
+    "postCreateCommand": "npm install -g intelephense && curl -fsSL https://opencode.ai/install | bash",
     "customizations": {
         "vscode": {
             "extensions": [
