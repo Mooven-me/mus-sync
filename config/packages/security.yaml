@@ -25,14 +25,20 @@ security:
                 username_path: email
                 success_handler: lexik_jwt_authentication.handler.authentication_success
                 failure_handler: lexik_jwt_authentication.handler.authentication_failure
+        app:
+            pattern: ^/app
+            jwt: ~
+            stateless: true
+
         main:
             lazy: true
             jwt: ~
             stateless: true
             logout:
                 path: app_logout
-                # where to redirect after logout
-                # target: app_any_route
+                target: app_login # Redirects to /login after disconnecting
+                delete_cookies:
+                    mus-sync_token: null
 
             # Activate different ways to authenticate:
             # https://symfony.com/doc/current/security.html#the-firewall
@@ -42,10 +48,9 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
         - { path: ^/api/login, roles: PUBLIC_ACCESS }
         - { path: ^/api,       roles: IS_AUTHENTICATED_FULLY }
+        - { path: ^/app,       roles: IS_AUTHENTICATED_FULLY }
 
 when@test:
     security:

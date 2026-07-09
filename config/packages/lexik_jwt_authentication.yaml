@@ -11,5 +11,9 @@ lexik_jwt_authentication:
     set_cookies:
         mus-sync_token: ~
 
+    blocklist_token:
+        enabled: true
+        cache: cache.app
+
     # remove the token from the response body when using cookies
     remove_token_from_body_when_cookies_used: true
