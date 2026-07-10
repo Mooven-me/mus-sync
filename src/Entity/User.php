@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\UserRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -36,6 +38,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column]
     private bool $isVerified = false;
+
+    /**
+     * @var Collection<int, MusicProvider>
+     */
+    #[ORM\OneToMany(targetEntity: MusicProvider::class, mappedBy: 'owner', orphanRemoval: true)]
+    private Collection $musicProviders;
+
+    public function __construct()
+    {
+        $this->musicProviders = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -120,6 +133,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setIsVerified(bool $isVerified): static
     {
         $this->isVerified = $isVerified;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, MusicProvider>
+     */
+    public function getMusicProviders(): Collection
+    {
+        return $this->musicProviders;
+    }
+
+    public function addMusicProvider(MusicProvider $musicProvider): static
+    {
+        if (!$this->musicProviders->contains($musicProvider)) {
+            $this->musicProviders->add($musicProvider);
+            $musicProvider->setOwner($this);
+        }
+
+        return $this;
+    }
+
+    public function removeMusicProvider(MusicProvider $musicProvider): static
+    {
+        if ($this->musicProviders->removeElement($musicProvider)) {
+            // set the owning side to null (unless already changed)
+            if ($musicProvider->getOwner() === $this) {
+                $musicProvider->setOwner(null);
+            }
+        }
 
         return $this;
     }

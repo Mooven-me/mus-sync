@@ -25,7 +25,8 @@
             "extensions": [
                 "sst-dev.opencode",
                 "bmewburn.vscode-intelephense-client",
-                "xdebug.php-debug"
+                "xdebug.php-debug",
+                "akhail.save-typing"
             ],
             "settings": {
                 "launch": {

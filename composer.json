@@ -12,6 +12,8 @@
         "doctrine/doctrine-bundle": "^3.2",
         "doctrine/doctrine-migrations-bundle": "^4.0",
         "doctrine/orm": "^3.6",
+        "knpuniversity/oauth2-client-bundle": "^2.20",
+        "league/oauth2-google": "^5.0",
         "lexik/jwt-authentication-bundle": "^3.2",
         "symfony/console": "8.1.*",
         "symfony/dotenv": "8.1.*",
