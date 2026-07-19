@@ -26,7 +26,9 @@
                 "sst-dev.opencode",
                 "bmewburn.vscode-intelephense-client",
                 "xdebug.php-debug",
-                "akhail.save-typing"
+                "akhail.save-typing",
+                "mblode.twig-language-2",
+                "phpactor.vscode-phpactor"
             ],
             "settings": {
                 "launch": {

@@ -5,6 +5,7 @@ namespace App\Model\Provider;
 class ProviderInformations {
     public function __construct(
         private string $name,
+        private string $slug,
         private string $color, // hex color
         private string $logoUrl,
     )
@@ -24,5 +25,9 @@ class ProviderInformations {
 
     public function getLogoUrl() : string {
         return $this->logoUrl;
+    }
+
+    public function getSlug() : string {
+        return $this->slug;
     }
 }

@@ -40,14 +40,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private bool $isVerified = false;
 
     /**
-     * @var Collection<int, MusicProvider>
+     * @var Collection<int, MusicProviderCredential>
      */
-    #[ORM\OneToMany(targetEntity: MusicProvider::class, mappedBy: 'owner', orphanRemoval: true)]
-    private Collection $musicProviders;
+    #[ORM\OneToMany(targetEntity: MusicProviderCredential::class, mappedBy: 'owner', orphanRemoval: true)]
+    private Collection $musicProvidersCredential;
 
     public function __construct()
     {
-        $this->musicProviders = new ArrayCollection();
+        $this->musicProvidersCredential = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -138,32 +138,46 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     }
 
     /**
-     * @return Collection<int, MusicProvider>
+     * @return Collection<int, MusicProviderCredential>
      */
-    public function getMusicProviders(): Collection
+    public function getMusicProviderCredentials(): Collection
     {
-        return $this->musicProviders;
+        return $this->musicProvidersCredential;
     }
 
-    public function addMusicProvider(MusicProvider $musicProvider): static
+    public function addMusicProviderCredential(MusicProviderCredential $musicProviderCredential): static
     {
-        if (!$this->musicProviders->contains($musicProvider)) {
-            $this->musicProviders->add($musicProvider);
-            $musicProvider->setOwner($this);
+        if (!$this->musicProvidersCredential->contains($musicProviderCredential)) {
+            $this->musicProvidersCredential->add($musicProviderCredential);
+            $musicProviderCredential->setOwner($this);
         }
 
         return $this;
     }
 
-    public function removeMusicProvider(MusicProvider $musicProvider): static
+    public function removeMusicProviderCredential(MusicProviderCredential $musicProviderCredential): static
     {
-        if ($this->musicProviders->removeElement($musicProvider)) {
+        if ($this->musicProvidersCredential->removeElement($musicProviderCredential)) {
             // set the owning side to null (unless already changed)
-            if ($musicProvider->getOwner() === $this) {
-                $musicProvider->setOwner(null);
+            if ($musicProviderCredential->getOwner() === $this) {
+                $musicProviderCredential->setOwner(null);
             }
         }
 
         return $this;
+    }
+
+    /**
+     * @return MusicProviderCredential the user music provider credential by checking the music provider class
+     */
+    public function getMusicProviderCredential(string $musicProviderCredentialClass): ?MusicProviderCredential 
+    {
+        foreach ($this->musicProvidersCredential as $credential) {
+            if ($credential instanceof $musicProviderCredentialClass) {
+                return $credential;
+            }
+        }
+
+        return null;
     }
 }

@@ -2,22 +2,22 @@
 
 namespace App\Repository;
 
-use App\Entity\MusicProvider;
+use App\Entity\MusicProviderCredential;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<MusicProvider>
+ * @extends ServiceEntityRepository<MusicProviderCredential>
  */
-class MusicProviderRepository extends ServiceEntityRepository
+class MusicProviderCredentialRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($registry, MusicProvider::class);
+        parent::__construct($registry, MusicProviderCredential::class);
     }
 
     //    /**
-    //     * @return MusicProvider[] Returns an array of MusicProvider objects
+    //     * @return MusicProviderCredential[] Returns an array of MusicProviderCredential objects
     //     */
     //    public function findByExampleField($value): array
     //    {
@@ -31,7 +31,7 @@ class MusicProviderRepository extends ServiceEntityRepository
     //        ;
     //    }
 
-    //    public function findOneBySomeField($value): ?MusicProvider
+    //    public function findOneBySomeField($value): ?MusicProviderCredential
     //    {
     //        return $this->createQueryBuilder('m')
     //            ->andWhere('m.exampleField = :val')

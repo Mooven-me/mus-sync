@@ -2,7 +2,6 @@
 
 namespace App\Model\Playlist;
 
-use App\Model\Playlist;
 use ArrayIterator;
 use IteratorAggregate;
 use Traversable;

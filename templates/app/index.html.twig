@@ -1,20 +1,35 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello AppController!{% endblock %}
+{% block title %}Dashboard{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
-
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
-
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>/app/src/Controller/AppController.php</code></li>
-        <li>Your template at <code>/app/templates/index.html.twig</code></li>
-    </ul>
-</div>
+    <div class="justify-content-center align-items-center d-flex h-100">
+        <div class="card">
+            <div class="card-body">
+                {% for provider in providers %}
+                <div class="card">
+                    <div class="card-header">
+                        <h3>{{ provider.providerInformations.name }}</h3>
+                    </div>
+                    <div class="card-body justify-content-center d-flex">
+                        <img src="{{provider.providerInformations.logoUrl}}" referrerpolicy="no-referrer" alt="YouTube Avatar" style="height:64px"/>
+                    </div>
+                    {% if not provider.connected %}
+                        <div class="card-footer text-center">
+                            <a href="{{ path('connect_'~provider.providerInformations.slug) }}" class="btn btn-outline-primary">
+                                Se connecter
+                            </a>
+                        </div>
+                    {% else %}
+                        <div class="card-footer">
+                            {% for playlist in provider.playlists %}
+                                {{ playlist.title }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
 {% endblock %}

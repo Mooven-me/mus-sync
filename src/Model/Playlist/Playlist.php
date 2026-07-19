@@ -1,21 +1,19 @@
 <?php
 
-namespace App\Model;
+namespace App\Model\Playlist;
 
 use App\Model\Song\Songs;
 use App\Song\Song;
 
 class Playlist {
 
-    private string $title;
     private Songs $songs;
     
-    public function construct(
-        string $name,
+    public function __construct(
+        private string $title,
         Songs $songs = new Songs()
     ){
         $this->songs = $songs;
-        $this->$name = $name;
     }
 
     public function getTitle() : string {

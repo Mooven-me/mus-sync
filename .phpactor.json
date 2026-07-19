@@ -1,0 +1,10 @@
+{
+    "$schema": "/home/nonroot/.vscode-server/extensions/phpactor.vscode-phpactor-1.7.6/vendor/phpactor/phpactor/phpactor.schema.json",
+    "symfony.enabled": true,
+    "indexer.exclude_patterns": [
+        "/vendor/**/Tests/**/*",
+        "/vendor/**/tests/**/*",
+        "/var/cache/**/*",
+        "/vendor/composer/**/*"
+    ]
+}
