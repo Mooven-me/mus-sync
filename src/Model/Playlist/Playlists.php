@@ -8,6 +8,7 @@ use Traversable;
 
 /**
  * to manage a list of Playlist
+ * @implements IteratorAggregate<int,Playlist>
  */
 class Playlists implements IteratorAggregate {
 
@@ -26,7 +27,7 @@ class Playlists implements IteratorAggregate {
     /**
      * to merge two Playlists array
      */
-    public function merge(Playlists $playlists){
+    public function merge(Playlists $playlists) : void{
         foreach($playlists as $playlist){
             $this->playlists[] = $playlist;
         }
