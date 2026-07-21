@@ -45,9 +45,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: MusicProviderCredential::class, mappedBy: 'owner', orphanRemoval: true)]
     private Collection $musicProvidersCredential;
 
+    /**
+     * @var Collection<int, SyncronizedPlaylist>
+     */
+    #[ORM\OneToMany(targetEntity: SyncronizedPlaylist::class, mappedBy: 'owner', orphanRemoval: true)]
+    private Collection $syncronizedPlaylists;
+
     public function __construct()
     {
         $this->musicProvidersCredential = new ArrayCollection();
+        $this->syncronizedPlaylists = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -179,5 +186,35 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         }
 
         return null;
+    }
+
+    /**
+     * @return Collection<int, SyncronizedPlaylist>
+     */
+    public function getSyncronizedPlaylists(): Collection
+    {
+        return $this->syncronizedPlaylists;
+    }
+
+    public function addSyncronizedPlaylist(SyncronizedPlaylist $syncronizedPlaylist): static
+    {
+        if (!$this->syncronizedPlaylists->contains($syncronizedPlaylist)) {
+            $this->syncronizedPlaylists->add($syncronizedPlaylist);
+            $syncronizedPlaylist->setOwner($this);
+        }
+
+        return $this;
+    }
+
+    public function removeSyncronizedPlaylist(SyncronizedPlaylist $syncronizedPlaylist): static
+    {
+        if ($this->syncronizedPlaylists->removeElement($syncronizedPlaylist)) {
+            // set the owning side to null (unless already changed)
+            if ($syncronizedPlaylist->getOwner() === $this) {
+                $syncronizedPlaylist->setOwner(null);
+            }
+        }
+
+        return $this;
     }
 }

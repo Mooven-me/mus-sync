@@ -5,6 +5,8 @@ namespace App\Entity;
 use App\Entity\MusicProvider\SpotifyCredential;
 use App\Entity\MusicProvider\YoutubeMusicCredential;
 use App\Repository\MusicProviderCredentialRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: MusicProviderCredentialRepository::class)]
@@ -31,6 +33,17 @@ abstract class MusicProviderCredential
 
     #[ORM\Column(length: 2500, nullable: true)]
     private ?string $refreshToken = null;
+
+    /**
+     * @var Collection<int, SyncronizedPlaylist>
+     */
+    #[ORM\OneToMany(targetEntity: SyncronizedPlaylist::class, mappedBy: 'musicProviderCredential', orphanRemoval: true)]
+    private Collection $syncronizedPlaylists;
+
+    public function __construct()
+    {
+        $this->syncronizedPlaylists = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -69,6 +82,36 @@ abstract class MusicProviderCredential
     public function setRefreshToken(?string $refreshToken): static 
     {
         $this->refreshToken = $refreshToken;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, SyncronizedPlaylist>
+     */
+    public function getSyncronizedPlaylists(): Collection
+    {
+        return $this->syncronizedPlaylists;
+    }
+
+    public function addSyncronizedPlaylist(SyncronizedPlaylist $syncronizedPlaylist): static
+    {
+        if (!$this->syncronizedPlaylists->contains($syncronizedPlaylist)) {
+            $this->syncronizedPlaylists->add($syncronizedPlaylist);
+            $syncronizedPlaylist->setMusicProviderCredential($this);
+        }
+
+        return $this;
+    }
+
+    public function removeSyncronizedPlaylist(SyncronizedPlaylist $syncronizedPlaylist): static
+    {
+        if ($this->syncronizedPlaylists->removeElement($syncronizedPlaylist)) {
+            // set the owning side to null (unless already changed)
+            if ($syncronizedPlaylist->getMusicProviderCredential() === $this) {
+                $syncronizedPlaylist->setMusicProviderCredential(null);
+            }
+        }
 
         return $this;
     }
