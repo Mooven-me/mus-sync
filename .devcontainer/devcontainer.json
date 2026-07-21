@@ -28,7 +28,8 @@
                 "xdebug.php-debug",
                 "akhail.save-typing",
                 "mblode.twig-language-2",
-                "phpactor.vscode-phpactor"
+                "phpactor.vscode-phpactor",
+                "mblode.twig-language-2"
             ],
             "settings": {
                 "launch": {

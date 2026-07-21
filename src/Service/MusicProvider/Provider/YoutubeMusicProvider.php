@@ -45,9 +45,7 @@ class YoutubeMusicProvider extends MusicProviderService {
             ]
         ]);
 
-        $response = $response->toArray();
         $playlists = new Playlists();
-
         foreach($response['items'] as $rawPlaylist){
             $playlists->add(new Playlist($rawPlaylist['snippet']['title']));
         }

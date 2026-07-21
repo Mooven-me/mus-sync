@@ -21,9 +21,16 @@
                             </a>
                         </div>
                     {% else %}
-                        <div class="card-footer">
+                        <div class="card-footer d-flex gap-2 flex-column">
                             {% for playlist in provider.playlists %}
-                                {{ playlist.title }}
+                                <div class="card">
+                                    <div class="card-body d-flex gap-2">
+                                        <div class="badge text-bg-secondary rounded-pill">
+                                            12
+                                        </div>
+                                        {{ playlist.title }}
+                                    </div>
+                                </div>
                             {% endfor %}
                         </div>
                     {% endif %}

@@ -7,15 +7,15 @@ use App\Entity\User;
 use App\Exception\ExpiredTokenException;
 use App\Model\Playlist\Playlists;
 use App\Model\Provider\ProviderInformations;
-use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
 use KnpU\OAuth2ClientBundle\Client\ClientRegistry;
 use LogicException;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
+use Symfony\Contracts\Cache\CacheInterface;
+use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
-use Symfony\Contracts\HttpClient\ResponseInterface;
 
 #[AutoconfigureTag('app.music_providers')]
 abstract class MusicProviderService {
@@ -27,6 +27,7 @@ abstract class MusicProviderService {
         private HttpClientInterface $httpClient,
         protected ClientRegistry $clientRegistry,
         protected EntityManagerInterface $em,
+        protected CacheInterface $cache
     ){
         $this->user = $security->getUser();
     }
@@ -46,28 +47,36 @@ abstract class MusicProviderService {
      * Authenticated fetch
      * Wrapper that is used by the children classes to fetch the ressources.
      * It Automatically handle user login and refresh the token.
+     * It also use a cache to avoid spamming the endpoint within 5 minutes
      */
-    public function fetch(string $method, string $url, array $options = [], int $tryCount = 0) : ResponseInterface {
-        if(!$this->isConnected()) {
-            throw new LogicException('This function need the user to be connected');
-        }
+    public function fetch(string $method, string $url, array $options = [], int $tryCount = 0, bool $disableCache = false) : array {
 
-        try {
-            $result = $this->httpClient->request($method, $url, $options);
-            $result->getHeaders(); // to not make the request async to get the error instantly, otherwise the try catch does not catch anything
-            return $result;
-        }catch(ClientExceptionInterface $e){
-            if ($e->getResponse()->getStatusCode() === 401) {
-                if ($tryCount >= 1) {
-                    throw new ExpiredTokenException('Token expired and could not be refreshed.', 0, $e);
-                }
-
-                $this->refreshAccessToken();
-                
-                return $this->fetch($method, $url, $options, $tryCount + 1);
+        // cache the answer for 5 minutes if this is a GET method
+        if($method === 'GET' && !$disableCache){
+            return $this->cache->get($this->user->getId() . '_' . base64_encode($url), function (ItemInterface $item) use ($method, $url, $options, $tryCount): array {
+                $item->expiresAfter(300);
+                return $this->fetch($method, $url, $options, $tryCount, true);
+            });
+        } else {
+            if(!$this->isConnected()) {
+                throw new LogicException('This function need the user to be connected');
             }
 
-            throw $e;
+            try {
+                return $this->httpClient->request($method, $url, $options)->toArray();
+            }catch(ClientExceptionInterface $e){
+                if ($e->getResponse()->getStatusCode() === 401) {
+                    if ($tryCount >= 1) {
+                        throw new ExpiredTokenException('Token expired and could not be refreshed.', 0, $e);
+                    }
+
+                    $this->refreshAccessToken();
+                    
+                    return $this->fetch($method, $url, $options, $tryCount + 1);
+                }
+
+                throw $e;
+            }
         }
     }
 
